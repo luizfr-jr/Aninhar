@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import GuidanceText from "./GuidanceText";
 import {
   ArrowLeft,
   ArrowRight,
@@ -333,7 +334,7 @@ export default function TopicReader({
             </span>
             <div className="article-body">
               <h2 id={`${section.id}-heading`}>{section.title}</h2>
-              <p>{section.text}</p>
+              <GuidanceText text={section.text} />
               <SectionMedia section={section} />
               <div className="article-actions">
                 <button onClick={returnToIndex}>

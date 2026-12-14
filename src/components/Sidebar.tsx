@@ -1,4 +1,5 @@
 import {
+  BookOpen,
   ChevronRight,
   Heart,
   House,
@@ -51,6 +52,15 @@ export default function Sidebar({
         >
           <Search size={19} aria-hidden="true" />
           <span>Buscar uma orientação</span>
+        </a>
+        <a
+          className={`nav-link${route.page === "materials" ? " active" : ""}`}
+          aria-current={route.page === "materials" ? "page" : undefined}
+          href="#materials"
+          onClick={onNavigate}
+        >
+          <BookOpen size={19} aria-hidden="true" />
+          <span>Materiais educativos</span>
         </a>
         <p className="nav-label">
           Temas do guia <span>{topics.length}</span>

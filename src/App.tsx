@@ -11,6 +11,7 @@ import {
 import Sidebar from "./components/Sidebar";
 import TopicReader from "./components/TopicReader";
 import Welcome from "./components/Welcome";
+import Materials from "./components/Materials";
 import { normalizeSearch, searchTopics } from "./data/topics";
 import { ContentProvider } from "./data/ContentProvider";
 import { useContent } from "./data/ContentContext";
@@ -167,7 +168,9 @@ function PublicApp() {
       ? (topic?.name ?? "Tema não encontrado")
       : route.page === "search"
         ? "Buscar conteúdo"
-        : route.page === "about"
+        : route.page === "materials"
+          ? "Materiais educativos"
+          : route.page === "about"
           ? pages.about.title
           : route.page === "contact"
             ? pages.contact.title
@@ -357,6 +360,7 @@ function PublicApp() {
             ))}
           {route.page === "not-found" && <UnavailablePage />}
           {route.page === "about" && <About />}
+          {route.page === "materials" && <Materials />}
           {route.page === "contact" && <About contact />}
           {route.page === "search" && (
             <div className="reading-page">
@@ -364,8 +368,7 @@ function PublicApp() {
                 <span className="eyebrow">ENCONTRE O QUE PRECISA</span>
                 <h1>Buscar no Aninhar</h1>
                 <p>
-                  Escreva o que você precisa na busca acima. Você pode usar uma
-                  palavra ou uma dúvida curta.
+                  Use o campo de busca para encontrar uma orientação. Você pode escrever uma palavra ou uma dúvida curta.
                 </p>
               </header>
               <p
@@ -375,7 +378,12 @@ function PublicApp() {
                 className="search-summary"
               >
                 {!query.trim()
-                  ? "Digite uma palavra na busca para começar."
+                  ? (
+                    <button type="button" className="search-start-action" onClick={() => searchRef.current?.focus()}>
+                      <Search size={18} aria-hidden="true" />
+                      Digite uma palavra na busca para começar.
+                    </button>
+                  )
                   : `${results.length} resultado${results.length !== 1 ? "s" : ""} para “${query}”`}
               </p>
               {!query.trim() && (
