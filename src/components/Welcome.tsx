@@ -16,14 +16,15 @@ export default function Welcome() {
   return (
     <div className="home-page">
       <header className="home-welcome">
-        <div>
+        <img className="home-brand-logo" src="/aninhar-logo.jpg" alt="Aninhar — identidade visual" fetchPriority="high" />
+        <div className="home-welcome-copy">
           <p className="eyebrow"><BookOpen size={15} aria-hidden="true" /> GUIA PARA OS PRIMEIROS DOIS ANOS</p>
           <h1>Cuidar é aprender.<br />E você não está só.</h1>
-          <p className="home-intro">Encontre orientações para o cuidado com seu bebê. Escolha um tema ou use a busca acima.</p>
+          <p className="home-intro">Encontre orientações para o cuidado com seu bebê, do nascimento aos dois anos.</p>
+          <a className="home-directory-jump" href="#todos-os-temas" onClick={showTopics}>
+            Ver todos os temas <ArrowDown size={17} aria-hidden="true" />
+          </a>
         </div>
-        <a className="home-directory-jump" href="#todos-os-temas" onClick={showTopics}>
-          Ver todos os temas <ArrowDown size={17} aria-hidden="true" />
-        </a>
       </header>
       <section
         className="home-directory"
@@ -64,6 +65,14 @@ export default function Welcome() {
               </a>
             );
           })}
+        </div>
+      </section>
+      <section className="home-materials" aria-labelledby="home-materials-title">
+        <BookOpen size={24} aria-hidden="true" />
+        <div>
+          <h2 id="home-materials-title">Materiais educativos</h2>
+          <p>Encontre vídeos, cartilhas e outros materiais disponibilizados pela equipe do projeto.</p>
+          <a className="text-link" href="#materials">Conhecer os materiais <ArrowRight size={16} aria-hidden="true" /></a>
         </div>
       </section>
       <aside className="home-support">

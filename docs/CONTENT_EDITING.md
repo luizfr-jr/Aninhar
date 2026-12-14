@@ -25,3 +25,14 @@ O contrato serializável está em `src/types/content.ts`. O servidor valida camp
 O repositório original continha apenas logotipos. Ainda faltam as imagens educativas do Napkin e os links exatos dos vídeos aprovados, incluindo o banho do recém-nascido de aproximadamente 11 minutos. Envie os arquivos pela biblioteca e associe-os aos tópicos; não use links presumidos.
 
 Mantenha as orientações clínicas em texto também, para acessibilidade. Antes de publicar, confira a leitura no celular e a lista de [pontos de revisão clínica e editorial](CONTENT_REVIEW.md). A criação do painel e a reorganização visual não equivalem a validação médica.
+
+## Biblioteca educativa e estrutura de leitura
+
+A página pública `#materials` reúne automaticamente os vídeos válidos e as referências HTTPS dos tópicos da versão publicada. O mesmo material permanece associado à orientação de origem. Não há uma segunda base de dados a sincronizar.
+
+1. Para vídeos, use o campo de vídeo de um tópico, informando o título e a URL exata aprovada pela equipe. O vídeo aparece também na biblioteca.
+2. Para cartilhas, use uma referência com título descritivo e endereço HTTPS do PDF ou material institucional já autorizado para acesso público. Não utilize links privados ou sem autorização de publicação.
+3. Para texto, separe parágrafos por uma linha em branco; listas editoriais podem usar um marcador `-` em cada linha. A apresentação dos testes de triagem neonatal e do calendário por idade reconhece os rótulos existentes sem reescrever as orientações.
+4. Salve o rascunho, confira a prévia (incluindo `/?preview=1#materials`) e publique apenas após a revisão acadêmica.
+
+Os textos existentes e os dados persistentes não foram alterados nesta revisão. A equipe ainda precisa fornecer os arquivos, links exatos e textos revisados antes de disponibilizá-los. Não houve inclusão de conteúdo clínico novo.

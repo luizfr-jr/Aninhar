@@ -5,6 +5,7 @@ for (const route of [
   "/#home",
   "/#topic/primeirosPassos",
   "/#search",
+  "/#materials",
   "/#about",
   "/#contact",
 ]) {

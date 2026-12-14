@@ -4,6 +4,7 @@ export type Page =
   | "about"
   | "contact"
   | "search"
+  | "materials"
   | "not-found";
 export interface Route {
   page: Page;
@@ -28,7 +29,7 @@ export function readRoute(): Route {
       };
     }
     if (search) return { page: "not-found" };
-    if (path === "about" || path === "contact") return { page: path };
+    if (path === "about" || path === "contact" || path === "materials") return { page: path };
     const parts = path.split("/");
     if (
       parts[0] === "topic" &&
